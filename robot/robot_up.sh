@@ -54,5 +54,6 @@ python3 -c "import sys; sys.exit(0 if $SKEW < 0.5 else 1)" || {
 
 echo "[robcoop] Lanzando $NS (dominio $DOMAIN, $LDS). Ctrl+C para parar."
 exec "${SSH[@]}" -t "$T" "export ROS_DOMAIN_ID=$DOMAIN TURTLEBOT3_MODEL=burger LDS_MODEL=$LDS; \
-  source /opt/ros/humble/setup.bash; source ~/turtlebot3_ws/install/setup.bash; \
+  source /opt/ros/humble/setup.bash; \
+  [ -f ~/turtlebot3_ws/install/setup.bash ] && source ~/turtlebot3_ws/install/setup.bash; \
   ros2 launch ~/robcoop/robcoop_robot.launch.py ns:=$NS lds:=$LDS"
